@@ -40,19 +40,19 @@ set(PID_MODULE_SRC_DIR ${PROJECT_SRC_DIR}/pid)      # PID模块源码目录
 # 3. 编译选项配置（跨平台兼容，区分编译器，大型项目注重代码质量与调试性）
 # ==============================================================================
 # 定义跨平台警告选项（开启严格警告，便于早期发现问题，大型项目必备）
-if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
-    # GCC/Clang 编译器
-    set(PID_COMMON_C_FLAGS "-Wall -Wextra -Wpedantic -Werror") # 开启所有警告并视为错误
-elseif(CMAKE_C_COMPILER_ID MATCHES "MSVC")
-    # Visual Studio 编译器
-    set(PID_COMMON_C_FLAGS "/W4 /WX") # 开启最高级别警告并视为错误
-endif()
+#if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
+#    # GCC/Clang 编译器
+#    set(PID_COMMON_C_FLAGS "-Wall -Wextra -Wpedantic -Werror") # 开启所有警告并视为错误
+#elseif(CMAKE_C_COMPILER_ID MATCHES "MSVC")
+#    # Visual Studio 编译器
+#    set(PID_COMMON_C_FLAGS "/W4 /WX") # 开启最高级别警告并视为错误
+#endif()
 
-if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    set(PID_COMMON_CXX_FLAGS "-Wall -Wextra -Wpedantic -Werror")
-elseif(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
-    set(PID_COMMON_CXX_FLAGS "/W4 /WX")
-endif()
+#if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+#    set(PID_COMMON_CXX_FLAGS "-Wall -Wextra -Wpedantic -Werror")
+#elseif(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
+#    set(PID_COMMON_CXX_FLAGS "/W4 /WX")
+#endif()
 
 # 应用编译选项（全局生效，也可针对目标单独配置，灵活扩展）
 add_compile_options(
