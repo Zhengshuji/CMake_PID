@@ -1,6 +1,21 @@
 #ifndef PID_H
 #define PID_H
 
+// ¿çÆ½Ì¨¶¯Ì¬¿â·ûºÅµ¼³öºê¶¨Òå£¨ºËĞÄĞŞ¸Ä£ºÖ§³Ö¶¯Ì¬¿â½Ó¿Úµ¼³ö£©
+#ifdef _WIN32
+    // Windows Æ½Ì¨
+    #ifdef PID_CONTROLLER_EXPORTS
+        // ¶¯Ì¬¿â±àÒëÊ±£¬µ¼³ö½Ó¿Ú
+        #define PID_API __declspec(dllexport)
+    #else
+        // Íâ²¿³ÌĞòÊ¹ÓÃÊ±£¬µ¼Èë½Ó¿Ú
+        #define PID_API __declspec(dllimport)
+    #endif
+#else
+    // Unix/Linux/Mac Æ½Ì¨£¬Ä¬ÈÏµ¼³ö£¬¿Õºê¶¨Òå¼´¿É
+    #define PID_API
+#endif
+
 #include <stdio.h>
 
 // å…¼å®¹ C/C++ æ··åˆç¼–è¯‘ï¼ˆmain.cpp æ˜¯ C++ï¼Œpid_core.c æ˜¯ Cï¼‰
